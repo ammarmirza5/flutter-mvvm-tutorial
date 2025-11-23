@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_getx/res/components/round_button.dart';
-import 'package:flutter_getx/view_models/controllers/LoginController.dart';
+import 'package:flutter_getx/view_models/controllers/login/LoginController.dart';
 import 'package:get/get.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -45,7 +45,18 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
             SizedBox(height: 80),
-            RoundButton(width: 150, height: 40, title: "Login", onPress: () {}),
+            Obx(
+              () => RoundButton(
+                width: 150,
+                height: 40,
+                title: "Login",
+                loading: loginController.loading.value,
+                onPress: () {
+                  // print("Method Called");
+                  loginController.loginApi();
+                },
+              ),
+            ),
           ],
         ),
       ),

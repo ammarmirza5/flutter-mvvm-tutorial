@@ -29,10 +29,14 @@ class NetworkApiServices extends BaseApiServices {
 
   @override
   Future<dynamic> postApiResponse(var data, String url) async {
+    final Map<String, String> headers = {
+      'Content-Type': 'application/json',
+      'x-api-key': 'reqres-free-v1',
+    };
     dynamic responseJson;
     try {
       final response = await http
-          .post(Uri.parse(url), body: jsonEncode(data))
+          .post(Uri.parse(url), body: jsonEncode(data), headers: headers)
           .timeout(Duration(seconds: 10));
       responseJson = returnResponse(response);
     } on SocketException {

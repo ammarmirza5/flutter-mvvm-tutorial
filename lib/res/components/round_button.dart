@@ -10,30 +10,33 @@ class RoundButton extends StatelessWidget {
     required this.title,
     this.height = 50,
     this.width = 60,
-    this.onPress,
+    required this.onPress,
   });
   final bool loading;
   final String title;
   final double height, width;
-  final VoidCallback? onPress;
+  final VoidCallback onPress;
   final Color textColor, buttonColor;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: height,
-      width: width,
-      decoration: BoxDecoration(
-        color: buttonColor,
-        borderRadius: BorderRadius.circular(50),
-      ),
-      child: Center(
-        child: loading
-            ? const CircularProgressIndicator(color: Colors.white)
-            : TextButton(
-                onPressed: onPress,
-                child: Text(title, style: TextStyle(color: textColor)),
-              ),
+    return InkWell(
+      onTap: onPress,
+      child: Container(
+        height: height,
+        width: width,
+        decoration: BoxDecoration(
+          color: buttonColor,
+          borderRadius: BorderRadius.circular(50),
+        ),
+        child: Center(
+          child: loading
+              ? const CircularProgressIndicator(color: Colors.white)
+              : TextButton(
+                  onPressed: onPress,
+                  child: Text(title, style: TextStyle(color: textColor)),
+                ),
+        ),
       ),
     );
   }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_getx/res/colors/app_colors.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:get/get.dart';
+import 'package:get/utils.dart';
 
 class Utils {
   static void fieldFocus(
@@ -36,10 +38,7 @@ class Utils {
     );
   }
 
-  static snackBar(String message) {
-    return SnackBar(
-      content: Text(message),
-      backgroundColor: AppColors.blackColor,
-    );
+  static snackBar(String message, String string) {
+    Get.snackbar(string, message);
   }
 }
